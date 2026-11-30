@@ -37,7 +37,7 @@
     </record>
 
     <record id="action_ingresos_diario" model="ir.actions.act_window">
-        <field name="name">Reporte diario de ingresos</field>
+        <field name="name">Ingresos por medio de cobro</field>
         <field name="res_model">yaguven.ingresos.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
@@ -53,7 +53,7 @@
 
     <menuitem
         id="menu_ingresos_diario"
-        name="Reporte diario de ingresos"
+        name="Ingresos por medio de cobro"
         parent="account.menu_finance_reports"
         action="action_ingresos_diario"
         sequence="91"/>

@@ -19,7 +19,7 @@ retenciones, cobros de deuda) son account.payment de cliente, y el efectivo es u
 la caja cuya contrapartida es una cuenta a cobrar. Así entran también los cobros de deuda
 («liquidar facturas»), que no dejan pos.payment, y nada se cuenta dos veces.
 """,
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "category": "Accounting",
     "author": "Yagüven C.G.",
     "license": "LGPL-3",
@@ -33,6 +33,7 @@ la caja cuya contrapartida es una cuenta a cobrar. Así entran también los cobr
         "security/ir.access.csv",
         "views/account_journal_views.xml",
         "wizard/ingresos_wizard_views.xml",
+        "wizard/reporte_diario_wizard_views.xml",
         "report/report_ingresos_templates.xml",
     ],
     "external_dependencies": {"python": ["xlsxwriter"]},
