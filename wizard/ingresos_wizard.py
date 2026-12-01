@@ -89,9 +89,10 @@ class IngresosWizard(models.TransientModel):
         filas = []
         for p in pagos:
             entra = p.payment_type == 'inbound'
-            f = self._fila(p.date, p.payment_group_id.display_name or p.pos_session_id.name or '',
+            ses = p.pos_session_id.sudo()  # el contable puede no tener permiso de Punto de venta
+            f = self._fila(p.date, p.payment_group_id.display_name or ses.name or '',
                            p.name, p.partner_id.display_name or '',
-                           p.pos_session_id.config_id.operating_unit_id
+                           ses.config_id.operating_unit_id
                            or p.journal_id.operating_unit_id or p.move_id.operating_unit_id,
                            p.journal_id, entra)
             f['importe'] = p.amount if entra else -p.amount
@@ -118,9 +119,10 @@ class IngresosWizard(models.TransientModel):
             if not contra or any(l.account_id.account_type != 'asset_receivable' for l in contra):
                 continue
             entra = r.amount >= 0
-            f = self._fila(r.date, r.pos_session_id.name or '', r.payment_ref or r.move_id.name,
+            ses = r.pos_session_id.sudo()  # el contable puede no tener permiso de Punto de venta
+            f = self._fila(r.date, ses.name or '', r.payment_ref or r.move_id.name,
                            r.partner_id.display_name or '',
-                           r.pos_session_id.config_id.operating_unit_id
+                           ses.config_id.operating_unit_id
                            or r.journal_id.operating_unit_id,
                            r.journal_id, entra)
             f['importe'] = r.amount

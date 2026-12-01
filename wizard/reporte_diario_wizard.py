@@ -75,7 +75,9 @@ class ReporteDiarioWizard(models.TransientModel):
         tz = pytz.timezone(self.env.user.tz or 'America/Argentina/Buenos_Aires')
         desde = tz.localize(datetime.combine(self.date, time.min)).astimezone(pytz.utc).replace(tzinfo=None)
         hasta = tz.localize(datetime.combine(self.date, time.max)).astimezone(pytz.utc).replace(tzinfo=None)
-        sin_factura = self.env['pos.order'].search([
+        # sudo: el reporte es para el contable, que puede no tener permiso de Punto de venta;
+        # sólo se leen totales de la empresa del reporte.
+        sin_factura = self.env['pos.order'].sudo().search([
             ('company_id', '=', self.company_id.id),
             ('state', 'in', ('paid', 'done')),
             ('account_move', '=', False),
@@ -96,7 +98,7 @@ class ReporteDiarioWizard(models.TransientModel):
         filas = []
         for ch in cheques:
             p = ch.payment_id
-            ou = (p.pos_session_id.config_id.operating_unit_id
+            ou = (p.pos_session_id.sudo().config_id.operating_unit_id
                   or p.journal_id.operating_unit_id or p.move_id.operating_unit_id)
             filas.append({
                 'cliente': p.partner_id.display_name or '',
